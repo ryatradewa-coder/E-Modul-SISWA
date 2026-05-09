@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Modul Bimbingan Karier – Pendekatan CIP | SMP Negeri 33 Makassar</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1A6FBF;
+    --blue-light: #D6EAF8;
+    --blue-mid: #2E86C1;
+    --green: #1E8449;
+    --green-light: #D5F5E3;
+    --green-mid: #27AE60;
+    --yellow: #F4D03F;
+    --yellow-light: #FEF9E7;
+    --yellow-dark: #B7950B;
+    --orange: #E67E22;
+    --orange-light: #FDEBD0;
+    --white: #FFFFFF;
+    --gray-bg: #F8F9FA;
+    --gray-light: #ECF0F1;
+    --gray-text: #5D6D7E;
+    --dark: #1C2833;
+    --font-title: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.10);
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-body); color: var(--dark); background: #fff; overflow-x: hidden; }
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+    background: var(--blue); color: #fff; padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 56px; box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+  nav .logo { font-family: var(--font-title); font-weight: 700; font-size: 1rem; letter-spacing: .3px; }
+  nav .nav-links { display: flex; gap: 4px; }
+  nav .nav-links button {
+    background: transparent; border: none; color: rgba(255,255,255,0.80);
+    font-family: var(--font-body); font-size: 0.78rem; padding: 6px 10px;
+    border-radius: 6px; cursor: pointer; transition: .2s; font-weight: 500;
+  }
+  nav .nav-links button:hover, nav .nav-links button.active {
+    background: rgba(255,255,255,0.2); color: #fff;
+  }
+  /* ---------- PAGES ---------- */
+  .page { display: none; min-height: 100vh; padding-top: 56px; }
+  .page.active { display: block; }
+  /* ---------- COVER ---------- */
+  #page-cover {
+    background: linear-gradient(135deg, #1A3A6B 0%, var(--blue) 45%, #1E8449 100%);
+    color: #fff; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; text-align: center; min-height: 100vh; padding: 3rem 2rem;
+  }
+  #page-cover .badge {
+    background: rgba(255,255,255,0.18); border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 100px; padding: 6px 20px; font-size: 0.8rem;
+    font-family: var(--font-title); font-weight: 500; letter-spacing: 1px;
+    margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+  #page-cover h1 {
+    font-family: var(--font-title); font-size: 2.4rem; font-weight: 800; line-height: 1.2;
+    margin-bottom: 1rem; max-width: 700px;
+  }
+  #page-cover h1 span { color: var(--yellow); }
+  #page-cover .subtitle {
+    font-size: 1.05rem; max-width: 560px; opacity: .85; line-height: 1.7; margin-bottom: 2.5rem;
+  }
+  .casve-pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 2.5rem; }
+  .casve-pill {
+    background: rgba(255,255,255,0.15); border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 100px; padding: 8px 18px; font-size: 0.82rem;
+    font-family: var(--font-title); font-weight: 600;
+  }
+  .btn-start {
+    background: var(--yellow); color: #1A3A6B; border: none;
+    font-family: var(--font-title); font-size: 1rem; font-weight: 700;
+    padding: 14px 40px; border-radius: 100px; cursor: pointer;
+    box-shadow: 0 4px 20px rgba(244,208,63,.5); transition: .2s;
+    letter-spacing: .3px;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(244,208,63,.5); }
+  .cover-info { display: flex; gap: 2rem; margin-top: 3rem; flex-wrap: wrap; justify-content: center; }
+  .cover-info-item { text-align: center; }
+  .cover-info-item .val { font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; }
+  .cover-info-item .lbl { font-size: 0.75rem; opacity: .75; margin-top: 2px; }
+  /* ---------- SECTION ---------- */
+  .section { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 3rem; }
+  .section-header {
+    display: flex; align-items: center; gap: 14px; margin-bottom: 2rem;
+    padding-bottom: 1rem; border-bottom: 2px solid var(--gray-light);
+  }
+  .section-icon {
+    width: 48px; height: 48px; border-radius: var(--radius-sm);
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0;
+  }
+  .section-header h2 { font-family: var(--font-title); font-size: 1.5rem; font-weight: 700; }
+  .section-header p { font-size: 0.88rem; color: var(--gray-text); margin-top: 2px; }
+  /* ---------- CARDS ---------- */
+  .card {
+    background: var(--white); border: 1.5px solid var(--gray-light);
+    border-radius: var(--radius); padding: 1.5rem; margin-bottom: 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+  .card-blue { border-left: 4px solid var(--blue); background: var(--blue-light); }
+  .card-green { border-left: 4px solid var(--green); background: var(--green-light); }
+  .card-yellow { border-left: 4px solid var(--yellow-dark); background: var(--yellow-light); }
+  .card-orange { border-left: 4px solid var(--orange); background: var(--orange-light); }
+  .card h3 { font-family: var(--font-title); font-size: 1.05rem; font-weight: 600; margin-bottom: .5rem; }
+  .card p { font-size: 0.92rem; line-height: 1.7; color: #2c3e50; }
+  /* ---------- TOPIK BAR ---------- */
+  .topik-bar {
+    display: flex; gap: 8px; overflow-x: auto; padding: 1rem 0;
+    scrollbar-width: none; margin-bottom: 1.5rem;
+  }
+  .topik-btn {
+    flex-shrink: 0; background: var(--gray-light); border: 2px solid transparent;
+    border-radius: 100px; padding: 8px 18px; font-family: var(--font-title);
+    font-size: 0.80rem; font-weight: 600; cursor: pointer; transition: .2s; white-space: nowrap;
+  }
+  .topik-btn.active, .topik-btn:hover { background: var(--blue); color: #fff; }
+  /* ---------- TOPIK CONTENT ---------- */
+  .topik-content { display: none; }
+  .topik-content.active { display: block; }
+  .topik-hero {
+    border-radius: var(--radius); padding: 2rem; margin-bottom: 1.5rem; color: #fff;
+    position: relative; overflow: hidden;
+  }
+  .topik-hero::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: rgba(255,255,255,0.12);
+  }
+  .topik-hero .topik-num { font-size: 0.78rem; font-weight: 600; opacity: .8; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: .4rem; }
+  .topik-hero h3 { font-family: var(--font-title); font-size: 1.4rem; font-weight: 800; margin-bottom: .5rem; }
+  .topik-hero p { font-size: 0.92rem; opacity: .9; line-height: 1.6; max-width: 560px; }
+  /* ---------- AKTIVITAS ---------- */
+  .aktivitas-box {
+    background: var(--gray-bg); border: 2px dashed #BDC3C7; border-radius: var(--radius);
+    padding: 1.5rem; margin-top: 1.25rem;
+  }
+  .aktivitas-box .akt-title {
+    font-family: var(--font-title); font-size: 0.88rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 1px; color: var(--blue);
+    margin-bottom: .75rem; display: flex; align-items: center; gap: 6px;
+  }
+  .akt-title .dot { width: 8px; height: 8px; background: var(--blue); border-radius: 50%; }
+  /* ---------- TEXTAREA/INPUT ---------- */
+  textarea, input[type=text], select {
+    width: 100%; border: 1.5px solid #CBD5E0; border-radius: var(--radius-sm);
+    padding: 10px 12px; font-family: var(--font-body); font-size: 0.92rem;
+    color: var(--dark); background: #fff; resize: vertical; outline: none;
+    transition: border-color .2s;
+  }
+  textarea:focus, input[type=text]:focus, select:focus { border-color: var(--blue); }
+  label { font-size: 0.85rem; font-weight: 500; color: var(--gray-text); margin-bottom: 4px; display: block; }
+  .form-group { margin-bottom: 1rem; }
+  /* ---------- BTN ---------- */
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--blue); color: #fff; border: none;
+    font-family: var(--font-title); font-size: 0.88rem; font-weight: 600;
+    padding: 10px 22px; border-radius: 100px; cursor: pointer; transition: .2s;
+  }
+  .btn:hover { background: var(--blue-mid); transform: translateY(-1px); }
+  .btn-green { background: var(--green); }
+  .btn-green:hover { background: var(--green-mid); }
+  .btn-outline {
+    background: transparent; color: var(--blue);
+    border: 2px solid var(--blue);
+  }
+  .btn-outline:hover { background: var(--blue-light); }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 1rem; }
+  /* ---------- TABLE ---------- */
+  .pro-kontra-table { width: 100%; border-collapse: collapse; margin-top: .5rem; }
+  .pro-kontra-table th {
+    padding: 10px 14px; font-family: var(--font-title); font-size: 0.85rem; font-weight: 700;
+    text-align: left; border-radius: 0;
+  }
+  .pro-kontra-table th:first-child { background: #D5F5E3; color: var(--green); border-radius: var(--radius-sm) 0 0 0; }
+  .pro-kontra-table th:last-child { background: #FADBD8; color: #C0392B; border-radius: 0 var(--radius-sm) 0 0; }
+  .pro-kontra-table td { padding: 8px 14px; border-bottom: 1px solid var(--gray-light); font-size: 0.9rem; vertical-align: top; }
+  .pro-kontra-table tr:nth-child(even) td { background: #FAFAFA; }
+  /* ---------- PROGRESS ---------- */
+  .progress-bar-wrap {
+    background: var(--gray-light); border-radius: 100px;
+    height: 8px; overflow: hidden; margin: .5rem 0 1.5rem;
+  }
+  .progress-bar { height: 100%; background: var(--blue); border-radius: 100px; transition: width .5s ease; }
+  /* ---------- QUIZ ---------- */
+  .quiz-q { margin-bottom: 1.5rem; }
+  .quiz-q p { font-size: 0.95rem; font-weight: 500; margin-bottom: .75rem; }
+  .quiz-option {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px;
+    border: 1.5px solid var(--gray-light); border-radius: var(--radius-sm);
+    cursor: pointer; margin-bottom: 6px; transition: .2s; font-size: 0.9rem;
+  }
+  .quiz-option:hover { border-color: var(--blue); background: var(--blue-light); }
+  .quiz-option.selected { border-color: var(--blue); background: var(--blue-light); font-weight: 500; }
+  .quiz-option.correct { border-color: var(--green); background: var(--green-light); }
+  .quiz-option.wrong { border-color: #E74C3C; background: #FADBD8; }
+  .quiz-option .opt-circle {
+    width: 24px; height: 24px; border-radius: 50%;
+    border: 2px solid #BDC3C7; display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+  }
+  .quiz-option.selected .opt-circle { border-color: var(--blue); color: var(--blue); }
+  .quiz-result { padding: 1.25rem; border-radius: var(--radius-sm); text-align: center; font-family: var(--font-title); }
+  .quiz-result.good { background: var(--green-light); color: var(--green); }
+  .quiz-result.ok { background: var(--yellow-light); color: var(--yellow-dark); }
+  /* ---------- PYRAMID ---------- */
+  .pyramid-wrap { text-align: center; margin: 1.5rem 0; }
+  .pyramid-level {
+    display: block; margin: 0 auto;
+    border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    padding: 12px 20px; font-family: var(--font-title);
+    font-size: 0.85rem; font-weight: 600; color: #fff; text-align: center;
+    transition: .2s; cursor: default;
+  }
+  /* ---------- CASVE WHEEL ---------- */
+  .casve-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px;
+    margin: 1.25rem 0;
+  }
+  .casve-card {
+    border-radius: var(--radius); padding: 1.25rem; text-align: center;
+    border: 2px solid transparent; cursor: pointer; transition: .2s;
+  }
+  .casve-card:hover { transform: translateY(-3px); }
+  .casve-card .c-num { font-family: var(--font-title); font-size: 1.6rem; font-weight: 800; margin-bottom: .3rem; }
+  .casve-card .c-title { font-family: var(--font-title); font-size: 0.85rem; font-weight: 700; margin-bottom: .25rem; }
+  .casve-card .c-sub { font-size: 0.78rem; opacity: .8; }
+  /* ---------- TOC ---------- */
+  .toc-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 16px; border-radius: var(--radius-sm);
+    background: var(--gray-bg); margin-bottom: 8px;
+    cursor: pointer; transition: .2s; border: 1.5px solid transparent;
+  }
+  .toc-item:hover { background: var(--blue-light); border-color: var(--blue); }
+  .toc-item .toc-num { font-family: var(--font-title); font-weight: 700; color: var(--blue); font-size: 0.85rem; min-width: 32px; }
+  .toc-item .toc-label { font-size: 0.9rem; font-weight: 500; }
+  .toc-item .toc-sub { font-size: 0.78rem; color: var(--gray-text); }
+  /* ---------- PRE/POST TEST ---------- */
+  .likert-row { margin-bottom: 1rem; }
+  .likert-row p { font-size: 0.9rem; font-weight: 500; margin-bottom: .5rem; }
+  .likert-scale { display: flex; gap: 6px; flex-wrap: wrap; }
+  .likert-btn {
+    flex: 1; min-width: 40px; padding: 8px 4px; border: 1.5px solid var(--gray-light);
+    border-radius: var(--radius-sm); cursor: pointer; text-align: center; font-size: 0.82rem;
+    font-family: var(--font-title); font-weight: 600; color: var(--gray-text);
+    background: #fff; transition: .2s;
+  }
+  .likert-btn.selected { background: var(--blue); border-color: var(--blue); color: #fff; }
+  .likert-labels { display: flex; justify-content: space-between; font-size: 0.7rem; color: var(--gray-text); margin-top: 3px; }
+  /* ---------- GLOSARIUM ---------- */
+  .glos-item { padding: 14px 0; border-bottom: 1px solid var(--gray-light); }
+  .glos-item:last-child { border-bottom: none; }
+  .glos-item .term { font-family: var(--font-title); font-weight: 700; color: var(--blue); font-size: 0.95rem; }
+  .glos-item .def { font-size: 0.88rem; color: var(--gray-text); margin-top: 4px; line-height: 1.6; }
+  /* ---------- REFLEKSI ---------- */
+  .refleksi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 1rem; }
+  @media (max-width: 600px) {
+    #page-cover h1 { font-size: 1.7rem; }
+    .refleksi-grid { grid-template-columns: 1fr; }
+    nav .nav-links button { font-size: 0.68rem; padding: 5px 7px; }
+  }
+  /* ---------- RENCANA AKSI ---------- */
+  .aksi-row { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .aksi-row input { margin: 0; }
+  .aksi-header { font-size: 0.78rem; font-weight: 600; color: var(--gray-text); padding: 0 12px; margin-bottom: 4px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 10px; }
+  /* ---------- FOOTER NAV ---------- */
+  .page-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem; border-top: 2px solid var(--gray-light); margin-top: 2rem;
+  }
+  .chip {
+    display: inline-block; background: var(--blue-light); color: var(--blue);
+    border-radius: 100px; padding: 4px 14px; font-size: 0.78rem; font-weight: 600;
+    font-family: var(--font-title);
+  }
+  .chip.green { background: var(--green-light); color: var(--green); }
+  .chip.yellow { background: var(--yellow-light); color: var(--yellow-dark); }
+  .chip.orange { background: var(--orange-light); color: var(--orange); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">📘 E-Modul Bimbingan Karier CIP</div>
+  <div class="nav-links">
+    <button onclick="showPage('cover')" id="nav-cover" class="active">Beranda</button>
+    <button onclick="showPage('pengantar')" id="nav-pengantar">Pengantar</button>
+    <button onclick="showPage('pretest')" id="nav-pretest">Pra-tes</button>
+    <button onclick="showPage('inti')" id="nav-inti">Materi CASVE</button>
+    <button onclick="showPage('postest')" id="nav-postest">Pascates</button>
+    <button onclick="showPage('refleksi')" id="nav-refleksi">Refleksi</button>
+    <button onclick="showPage('glosarium')" id="nav-glosarium">Glosarium</button>
+  </div>
+</nav>
+
+<!-- COVER -->
+<div id="page-cover" class="page active">
+  <div class="badge">Bimbingan dan Konseling • Kelas VIII SMP</div>
+  <h1>E-Modul Bimbingan Karier <span>Pendekatan CIP</span></h1>
+  <p class="subtitle">Panduan interaktif berbasis <em>Cognitive Information Processing</em> untuk membantu siswa mengenali diri, mengeksplorasi karier, dan mengambil keputusan karier secara terarah melalui siklus CASVE.</p>
+  <div class="casve-pills">
+    <span class="casve-pill">🗣 Communication</span>
+    <span class="casve-pill">🔍 Analysis</span>
+    <span class="casve-pill">✏️ Synthesis</span>
+    <span class="casve-pill">⚖️ Valuing</span>
+    <span class="casve-pill">🚀 Execution</span>
+  </div>
+  <button class="btn-start" onclick="showPage('pengantar')">Mulai E-Modul →</button>
+  <div class="cover-info">
+    <div class="cover-info-item"><div class="val">5</div><div class="lbl">Topik Utama</div></div>
+    <div class="cover-info-item"><div class="val">5</div><div class="lbl">Aktivitas Interaktif</div></div>
+    <div class="cover-info-item"><div class="val">Kelas VIII</div><div class="lbl">Target Siswa</div></div>
+    <div class="cover-info-item"><div class="val">SMP 33</div><div class="lbl">Makassar</div></div>
+  </div>
+</div>
+
+<!-- PENGANTAR -->
+<div id="page-pengantar" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#D6EAF8;">📖</div>
+      <div>
+        <h2>Pengantar E-Modul</h2>
+        <p>Panduan penggunaan, tujuan pembelajaran, dan daftar isi</p>
+      </div>
+    </div>
+
+    <div class="card card-blue">
+      <h3>💬 Kata Pengantar</h3>
+      <p>Halo, Sobat Karier! 👋 Selamat datang di <strong>E-Modul Bimbingan Karier</strong> berbasis Pendekatan <em>Cognitive Information Processing</em> (CIP). Modul ini dirancang khusus untuk kamu, siswa kelas VIII yang sedang berpikir tentang masa depan. Melalui lima langkah CASVE yang menyenangkan dan interaktif, kamu akan belajar mengenal diri sendiri, mengeksplorasi berbagai pilihan karier, dan akhirnya membuat keputusan karier yang tepat dan percaya diri. Yuk, mulai petualangan kariermu!</p>
+    </div>
+
+    <div class="card">
+      <h3>🎯 Tujuan Pembelajaran</h3>
+      <p>Setelah mempelajari modul ini, kamu diharapkan mampu:</p>
+      <ul style="margin-top:.75rem; padding-left:1.2rem; line-height:2; font-size:.92rem; color:#2c3e50;">
+        <li>Mengenali tanda-tanda kebingungan karier dan memahami penyebabnya (<em>Communication</em>)</li>
+        <li>Mengidentifikasi minat, bakat, nilai diri, dan peluang karier (<em>Analysis</em>)</li>
+        <li>Menyusun daftar pilihan karier atau pendidikan lanjutan (<em>Synthesis</em>)</li>
+        <li>Mengevaluasi pilihan berdasarkan prioritas dan nilai pribadi (<em>Valuing</em>)</li>
+        <li>Menyusun rencana aksi karier yang nyata dan terukur (<em>Execution</em>)</li>
+      </ul>
+    </div>
+
+    <div class="card card-green">
+      <h3>📋 Panduan Penggunaan</h3>
+      <p>Kerjakan modul ini secara berurutan dari Topik 1 hingga Topik 5. Setiap topik berisi materi singkat, aktivitas refleksi, dan mini kuis. Isi setiap kolom isian dengan jujur karena tidak ada jawaban benar atau salah — yang penting adalah pemahamanmu tentang diri sendiri. Modul ini bisa dikerjakan mandiri atau bersama bimbingan Guru BK.</p>
+    </div>
+
+    <h3 style="font-family:var(--font-title); margin-bottom:1rem; margin-top:1.5rem;">📑 Daftar Isi</h3>
+    <div id="toc">
+      <div class="toc-item" onclick="goToTopik(0)">
+        <span class="toc-num">T1</span>
+        <div><div class="toc-label">Communication – Menyadari Masalah</div><div class="toc-sub">Mengenali tanda kebingungan karier • Jurnal Perasaanku</div></div>
+      </div>
+      <div class="toc-item" onclick="goToTopik(1)">
+        <span class="toc-num">T2</span>
+        <div><div class="toc-label">Analysis – Mengenali Diri & Lingkungan</div><div class="toc-sub">Eksplorasi minat, bakat, peluang • Kartu Kekuatan Diri</div></div>
+      </div>
+      <div class="toc-item" onclick="goToTopik(2)">
+        <span class="toc-num">T3</span>
+        <div><div class="toc-label">Synthesis – Menyusun Pilihan</div><div class="toc-sub">Membuat daftar pilihan karier • Brainstorming Pilihan</div></div>
+      </div>
+      <div class="toc-item" onclick="goToTopik(3)">
+        <span class="toc-num">T4</span>
+        <div><div class="toc-label">Valuing – Menimbang Pilihan Terbaik</div><div class="toc-sub">Memilih opsi terbaik • Tabel Pro &amp; Kontra</div></div>
+      </div>
+      <div class="toc-item" onclick="goToTopik(4)">
+        <span class="toc-num">T5</span>
+        <div><div class="toc-label">Execution – Menyusun Rencana Aksi</div><div class="toc-sub">Merencanakan langkah nyata • Rencana Aksi Karierku</div></div>
+      </div>
+    </div>
+
+    <div class="card card-yellow" style="margin-top:1.5rem;">
+      <h3>⚙️ Piramida CIP – Landasan Teori</h3>
+      <p style="margin-bottom:1rem;">E-modul ini didasarkan pada teori <strong>Cognitive Information Processing</strong> (Peterson, Sampson &amp; Reardon) yang terdiri dari tiga lapisan:</p>
+      <div class="pyramid-wrap">
+        <div class="pyramid-level" style="width:180px; background:#E67E22;">🧠 Metakognisi</div>
+        <div class="pyramid-level" style="width:280px; background:var(--blue); margin-top:3px;">⚙️ Keterampilan Keputusan (CASVE)</div>
+        <div class="pyramid-level" style="width:380px; background:var(--green); margin-top:3px; border-radius:0 0 var(--radius-sm) var(--radius-sm);">📚 Pengetahuan Diri + Pengetahuan Karier</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <button class="btn btn-outline" onclick="showPage('cover')">← Beranda</button>
+      <button class="btn" onclick="showPage('pretest')">Mulai Pra-Tes →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PRE-TEST -->
+<div id="page-pretest" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FDEBD0;">📝</div>
+      <div>
+        <h2>Pra-Tes (Pre-test)</h2>
+        <p>Ukur kondisi awal pemahaman karier kamu sebelum memulai modul</p>
+      </div>
+    </div>
+    <div class="card card-yellow">
+      <p>Berilah penilaian jujur dari <strong>1 (Sangat Tidak Setuju)</strong> hingga <strong>5 (Sangat Setuju)</strong> untuk setiap pernyataan berikut.</p>
+    </div>
+    <div id="pretest-form">
+      <div class="likert-row">
+        <p>1. Saya sudah mengetahui minat dan bakat yang saya miliki dengan jelas.</p>
+        <div class="likert-scale" id="pre1">
+          <button class="likert-btn" onclick="selectLikert('pre1',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('pre1',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('pre1',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('pre1',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('pre1',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>2. Saya sudah memiliki gambaran yang jelas tentang pilihan SMA atau SMK setelah lulus.</p>
+        <div class="likert-scale" id="pre2">
+          <button class="likert-btn" onclick="selectLikert('pre2',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('pre2',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('pre2',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('pre2',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('pre2',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>3. Saya bisa menjelaskan alasan di balik pilihan karier saya kepada orang lain.</p>
+        <div class="likert-scale" id="pre3">
+          <button class="likert-btn" onclick="selectLikert('pre3',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('pre3',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('pre3',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('pre3',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('pre3',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>4. Saya sudah memiliki rencana langkah nyata untuk mengejar karier yang saya inginkan.</p>
+        <div class="likert-scale" id="pre4">
+          <button class="likert-btn" onclick="selectLikert('pre4',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('pre4',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('pre4',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('pre4',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('pre4',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>5. Saya merasa percaya diri dalam mengambil keputusan karier secara mandiri.</p>
+        <div class="likert-scale" id="pre5">
+          <button class="likert-btn" onclick="selectLikert('pre5',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('pre5',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('pre5',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('pre5',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('pre5',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+    </div>
+    <div id="pretest-result" style="display:none;" class="card card-blue" style="margin-top:1rem;"></div>
+    <div class="btn-row">
+      <button class="btn" onclick="hitungPretest()">Lihat Hasil Pra-Tes</button>
+      <button class="btn btn-outline" onclick="showPage('pengantar')">← Kembali</button>
+    </div>
+    <div class="page-footer">
+      <span></span>
+      <button class="btn btn-green" onclick="showPage('inti')">Lanjut ke Materi →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MATERI INTI -->
+<div id="page-inti" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#D6EAF8;">⚙️</div>
+      <div>
+        <h2>Materi Utama – Siklus CASVE</h2>
+        <p>Lima tahap pengambilan keputusan karier berbasis Cognitive Information Processing</p>
+      </div>
+    </div>
+
+    <!-- CASVE Overview -->
+    <div class="casve-grid">
+      <div class="casve-card" style="background:#EBF5FB; border-color:#2E86C1;" onclick="setTopik(0)">
+        <div class="c-num" style="color:#1A6FBF;">C</div>
+        <div class="c-title">Communication</div>
+        <div class="c-sub">Menyadari Masalah</div>
+      </div>
+      <div class="casve-card" style="background:#E8F8F5; border-color:#1ABC9C;" onclick="setTopik(1)">
+        <div class="c-num" style="color:#1E8449;">A</div>
+        <div class="c-title">Analysis</div>
+        <div class="c-sub">Mengenali Diri</div>
+      </div>
+      <div class="casve-card" style="background:#FEF9E7; border-color:#F4D03F;" onclick="setTopik(2)">
+        <div class="c-num" style="color:#B7950B;">S</div>
+        <div class="c-title">Synthesis</div>
+        <div class="c-sub">Menyusun Pilihan</div>
+      </div>
+      <div class="casve-card" style="background:#FDEBD0; border-color:#E67E22;" onclick="setTopik(3)">
+        <div class="c-num" style="color:#D35400;">V</div>
+        <div class="c-title">Valuing</div>
+        <div class="c-sub">Menimbang Pilihan</div>
+      </div>
+      <div class="casve-card" style="background:#FDEDEC; border-color:#E74C3C;" onclick="setTopik(4)">
+        <div class="c-num" style="color:#CB4335;">E</div>
+        <div class="c-title">Execution</div>
+        <div class="c-sub">Rencana Aksi</div>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="main-progress" style="width:20%"></div>
+    </div>
+
+    <div class="topik-bar">
+      <button class="topik-btn active" onclick="setTopik(0)" id="tbtn-0">1. Communication</button>
+      <button class="topik-btn" onclick="setTopik(1)" id="tbtn-1">2. Analysis</button>
+      <button class="topik-btn" onclick="setTopik(2)" id="tbtn-2">3. Synthesis</button>
+      <button class="topik-btn" onclick="setTopik(3)" id="tbtn-3">4. Valuing</button>
+      <button class="topik-btn" onclick="setTopik(4)" id="tbtn-4">5. Execution</button>
+    </div>
+
+    <!-- TOPIK 1: COMMUNICATION -->
+    <div class="topik-content active" id="topik-0">
+      <div class="topik-hero" style="background:linear-gradient(135deg, #1A6FBF, #2E86C1);">
+        <div class="topik-num">Topik 1 • Communication</div>
+        <h3>🗣 Menyadari Masalah Karier</h3>
+        <p>Langkah pertama adalah <em>menyadari</em> bahwa kamu sedang mengalami kebingungan atau ketidakpastian karier. Seperti pesan yang masuk ke kepala kita — kita perlu "mendengarnya" terlebih dahulu.</p>
+      </div>
+
+      <div class="card">
+        <h3>Apa itu Tahap Communication?</h3>
+        <p>Dalam teori CIP, <em>Communication</em> adalah saat individu menyadari adanya <strong>gap</strong> antara kondisi karier saat ini ("saya masih bingung") dengan kondisi yang diinginkan ("saya ingin punya pilihan karier yang jelas"). Menyadari perasaan ini adalah langkah pertama yang penting!</p>
+      </div>
+
+      <div class="card card-blue">
+        <h3>🤔 Tanda-tanda Kebingungan Karier</h3>
+        <ul style="padding-left:1.2rem; line-height:2.2; font-size:.92rem; color:#2c3e50;">
+          <li>Merasa bingung ketika ditanya "mau jadi apa nanti?"</li>
+          <li>Tidak tahu perbedaan antara SMA dan SMK secara menyeluruh</li>
+          <li>Memilih jurusan berdasarkan pilihan teman, bukan diri sendiri</li>
+          <li>Merasa cemas saat memikirkan masa depan karier</li>
+          <li>Tidak tahu kelebihan dan kekurangan diri sendiri</li>
+        </ul>
+      </div>
+
+      <div class="card card-yellow" style="margin-bottom:1rem;">
+        <h3>💡 Studi Kasus</h3>
+        <p><strong>Rizky, 14 tahun, kelas VIII.</strong> Ketika ditanya gurunya tentang cita-cita, Rizky menjawab "tidak tahu, mungkin ikutin teman ke SMK teknik." Padahal, Rizky sangat suka membaca, menulis cerita, dan aktif dalam kegiatan debat. Rizky belum menyadari bahwa minat aslinya ada di bidang komunikasi dan bahasa. Inilah yang disebut <em>gap</em> antara kondisi nyata dan kondisi ideal.</p>
+      </div>
+
+      <div class="aktivitas-box">
+        <div class="akt-title"><div class="dot"></div>Aktivitas: Jurnal Perasaanku</div>
+        <div class="form-group">
+          <label>1. Ketika memikirkan karier atau pilihan sekolah lanjutan, perasaan apa yang paling sering kamu rasakan?</label>
+          <textarea id="akt1-1" rows="3" placeholder="Contoh: Saya merasa bingung karena belum tahu minat saya yang sebenarnya..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>2. Apa yang paling membuatmu bingung atau ragu dalam menentukan karier? (tulis minimal 2 hal)</label>
+          <textarea id="akt1-2" rows="3" placeholder="Contoh: 1) Tidak tahu apakah sebaiknya masuk SMA atau SMK  2) Orang tua punya keinginan yang berbeda dari saya..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>3. Apa yang ingin kamu capai setelah menyelesaikan modul ini?</label>
+          <textarea id="akt1-3" rows="2" placeholder="Contoh: Saya ingin bisa menentukan pilihan dengan lebih percaya diri..."></textarea>
+        </div>
+        <button class="btn" onclick="simpanAktivitas(1)">💾 Simpan Jurnal</button>
+        <div id="saved-1" style="display:none; margin-top:8px; font-size:.83rem; color:var(--green); font-weight:500;">✔ Jurnal tersimpan!</div>
+      </div>
+
+      <!-- Mini Kuis -->
+      <div class="card" style="margin-top:1.5rem;">
+        <h3>🧠 Mini Kuis – Topik 1</h3>
+        <div class="quiz-q">
+          <p>1. Dalam tahap <em>Communication</em> CIP, apa yang dimaksud dengan "gap"?</p>
+          <div class="quiz-option" onclick="selectQuiz(this,'c','q1-1')" id="q1-1-a"><div class="opt-circle">A</div>Nilai ujian yang berbeda antar mata pelajaran</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'c','q1-1')" id="q1-1-b"><div class="opt-circle">B</div>Perbedaan antara kondisi karier saat ini dan kondisi yang diinginkan</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'c','q1-1')" id="q1-1-c"><div class="opt-circle">C</div>Jarak antara sekolah dan rumah</div>
+        </div>
+        <div class="quiz-q">
+          <p>2. Sikap mana yang menunjukkan seseorang sudah memasuki tahap Communication?</p>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q1-2')" id="q1-2-a"><div class="opt-circle">A</div>Sudah memilih jurusan SMA favorit</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q1-2')" id="q1-2-b"><div class="opt-circle">B</div>Menyadari bahwa dirinya belum punya pilihan karier yang jelas dan ingin berubah</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q1-2')" id="q1-2-c"><div class="opt-circle">C</div>Mengikuti pilihan teman tanpa berpikir lebih lanjut</div>
+        </div>
+        <button class="btn" onclick="cekKuis(1, {'q1-1':'b', 'q1-2':'b'})">Cek Jawaban</button>
+        <div id="result-quiz-1"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.5rem;">
+        <button class="btn" onclick="setTopik(1)">Lanjut ke Topik 2 →</button>
+      </div>
+    </div>
+
+    <!-- TOPIK 2: ANALYSIS -->
+    <div class="topik-content" id="topik-1">
+      <div class="topik-hero" style="background:linear-gradient(135deg, #1E8449, #27AE60);">
+        <div class="topik-num">Topik 2 • Analysis</div>
+        <h3>🔍 Mengenali Diri & Lingkungan</h3>
+        <p>Saatnya menggali lebih dalam tentang siapa dirimu — minat, bakat, nilai hidup — dan peluang apa saja yang ada di sekitarmu.</p>
+      </div>
+
+      <div class="card">
+        <h3>Apa itu Tahap Analysis?</h3>
+        <p>Dalam CIP, <em>Analysis</em> berarti mengumpulkan dan memahami informasi yang relevan untuk pengambilan keputusan karier. Ada dua sumber informasi utama: <strong>Self-Knowledge</strong> (pengetahuan tentang diri sendiri: minat, bakat, nilai, kemampuan) dan <strong>Occupational Knowledge</strong> (pengetahuan tentang dunia kerja, jurusan, dan profesi).</p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:1.25rem;">
+        <div class="card card-green">
+          <h3>🪞 Self-Knowledge</h3>
+          <ul style="padding-left:1.1rem; line-height:2; font-size:.88rem; color:#1C2833;">
+            <li><strong>Minat:</strong> Apa yang kamu sukai?</li>
+            <li><strong>Bakat:</strong> Apa yang kamu kuasai?</li>
+            <li><strong>Nilai:</strong> Apa yang penting bagimu?</li>
+            <li><strong>Gaya belajar:</strong> Bagaimana cara belajarmu?</li>
+          </ul>
+        </div>
+        <div class="card card-blue">
+          <h3>🌍 Occupational Knowledge</h3>
+          <ul style="padding-left:1.1rem; line-height:2; font-size:.88rem; color:#1C2833;">
+            <li>Apa perbedaan SMA dan SMK?</li>
+            <li>Jurusan apa yang tersedia?</li>
+            <li>Profesi apa yang ada di bidang minatmu?</li>
+            <li>Keterampilan apa yang dibutuhkan?</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="aktivitas-box">
+        <div class="akt-title"><div class="dot" style="background:var(--green)"></div>Aktivitas: Kartu Kekuatan Diri</div>
+        <div class="form-group">
+          <label>✨ Tuliskan 3 hal yang paling kamu SUKAI (minat):</label>
+          <textarea id="akt2-minat" rows="2" placeholder="Contoh: Melukis, bermain musik, membaca buku fiksi..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>💪 Tuliskan 3 hal yang kamu KUASAI atau sering dipuji orang lain (bakat/kemampuan):</label>
+          <textarea id="akt2-bakat" rows="2" placeholder="Contoh: Pandai bercerita, cepat belajar teknologi, jago matematika..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>💎 Tuliskan 3 NILAI yang paling penting bagimu dalam pekerjaan (nilai hidup):</label>
+          <textarea id="akt2-nilai" rows="2" placeholder="Contoh: Membantu orang lain, kreativitas, kebebasan berekspresi..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>🌐 Satu profesi atau bidang karier yang sudah kamu ketahui dan ingin pelajari lebih lanjut:</label>
+          <input type="text" id="akt2-profesi" placeholder="Contoh: Desainer grafis, dokter hewan, guru...">
+        </div>
+        <button class="btn btn-green" onclick="simpanAktivitas(2)">💾 Simpan Kartu Kekuatan</button>
+        <div id="saved-2" style="display:none; margin-top:8px; font-size:.83rem; color:var(--green); font-weight:500;">✔ Kartu tersimpan!</div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <h3>🧠 Mini Kuis – Topik 2</h3>
+        <div class="quiz-q">
+          <p>1. Mana yang termasuk dalam "Self-Knowledge" pada pendekatan CIP?</p>
+          <div class="quiz-option" onclick="selectQuiz(this,'a','q2-1')" id="q2-1-a"><div class="opt-circle">A</div>Pemahaman tentang minat, nilai, dan kemampuan diri sendiri</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'a','q2-1')" id="q2-1-b"><div class="opt-circle">B</div>Pengetahuan tentang nama-nama profesi di dunia</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'a','q2-1')" id="q2-1-c"><div class="opt-circle">C</div>Kemampuan mengoperasikan komputer</div>
+        </div>
+        <div class="quiz-q">
+          <p>2. Mengapa penting mengenal bakat dan minat sebelum memilih karier?</p>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q2-2')" id="q2-2-a"><div class="opt-circle">A</div>Agar bisa mengikuti pilihan teman yang sudah sukses</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q2-2')" id="q2-2-b"><div class="opt-circle">B</div>Agar pilihan karier selaras dengan potensi diri sehingga lebih mudah berkembang</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q2-2')" id="q2-2-c"><div class="opt-circle">C</div>Karena orang tua akan kecewa jika tidak dipertimbangkan</div>
+        </div>
+        <button class="btn btn-green" onclick="cekKuis(2, {'q2-1':'a', 'q2-2':'b'})">Cek Jawaban</button>
+        <div id="result-quiz-2"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.5rem;">
+        <button class="btn btn-outline" onclick="setTopik(0)">← Kembali</button>
+        <button class="btn btn-green" onclick="setTopik(2)">Lanjut ke Topik 3 →</button>
+      </div>
+    </div>
+
+    <!-- TOPIK 3: SYNTHESIS -->
+    <div class="topik-content" id="topik-2">
+      <div class="topik-hero" style="background:linear-gradient(135deg, #B7950B, #D4AC0D);">
+        <div class="topik-num">Topik 3 • Synthesis</div>
+        <h3>✏️ Menyusun Daftar Pilihan</h3>
+        <p>Saatnya menggunakan informasi dari tahap Analysis untuk membuat daftar pilihan karier atau pendidikan lanjutan yang mungkin kamu minati.</p>
+      </div>
+
+      <div class="card">
+        <h3>Apa itu Tahap Synthesis?</h3>
+        <p>Dalam CIP, <em>Synthesis</em> dibagi dua sub-tahap: <strong>Elaboration</strong> (memperluas dan membuat daftar panjang semua opsi yang mungkin, tanpa menghakimi) dan <strong>Crystallization</strong> (mempersempit menjadi daftar pendek pilihan yang paling relevan berdasarkan minat dan nilai diri).</p>
+      </div>
+
+      <div class="card card-yellow">
+        <h3>📋 Contoh Daftar Pilihan Karier untuk Siswa SMP</h3>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:.75rem;">
+          <div>
+            <strong style="font-size:.85rem; color:var(--yellow-dark);">Pilih SMA →</strong>
+            <ul style="padding-left:1.1rem; font-size:.85rem; line-height:2; margin-top:.3rem;">
+              <li>IPA – dokter, insinyur, ilmuwan</li>
+              <li>IPS – ekonomi, hukum, jurnalis</li>
+              <li>Bahasa – penerjemah, penulis, diplomat</li>
+            </ul>
+          </div>
+          <div>
+            <strong style="font-size:.85rem; color:var(--orange);">Pilih SMK →</strong>
+            <ul style="padding-left:1.1rem; font-size:.85rem; line-height:2; margin-top:.3rem;">
+              <li>Teknik – programmer, teknisi</li>
+              <li>Kesehatan – analis lab, bidan</li>
+              <li>Seni & Desain – ilustrator, animator</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="aktivitas-box">
+        <div class="akt-title"><div class="dot" style="background:var(--yellow-dark)"></div>Aktivitas: Brainstorming Pilihan Karier</div>
+        <p style="font-size:.88rem; color:var(--gray-text); margin-bottom:1rem;">Tuliskan semua pilihan yang terlintas di benakmu — tidak perlu sempurna, tulis sebebas mungkin!</p>
+        <div class="form-group">
+          <label>🌊 Daftar panjang (Elaboration) – Tuliskan semua pilihan yang kamu bayangkan (min. 5):</label>
+          <textarea id="akt3-elaborasi" rows="4" placeholder="1. Masuk SMA Negeri - jurusan IPA&#10;2. Masuk SMK Multimedia&#10;3. Sekolah di luar kota&#10;4. ..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>🎯 Daftar pendek (Crystallization) – Pilih 2-3 opsi yang paling sesuai dengan minat dan nilaimu:</label>
+          <textarea id="akt3-kristalisasi" rows="3" placeholder="1. SMK Desain Komunikasi Visual karena saya suka menggambar&#10;2. ..."></textarea>
+        </div>
+        <button class="btn" style="background:var(--yellow-dark);" onclick="simpanAktivitas(3)">💾 Simpan Brainstorming</button>
+        <div id="saved-3" style="display:none; margin-top:8px; font-size:.83rem; color:var(--green); font-weight:500;">✔ Brainstorming tersimpan!</div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <h3>🧠 Mini Kuis – Topik 3</h3>
+        <div class="quiz-q">
+          <p>1. Apa yang dilakukan dalam sub-tahap "Elaboration" pada Synthesis?</p>
+          <div class="quiz-option" onclick="selectQuiz(this,'a','q3-1')" id="q3-1-a"><div class="opt-circle">A</div>Membuat daftar panjang semua opsi yang mungkin tanpa menghakimi</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'a','q3-1')" id="q3-1-b"><div class="opt-circle">B</div>Memilih satu pilihan terbaik secara langsung</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'a','q3-1')" id="q3-1-c"><div class="opt-circle">C</div>Menanyakan pendapat teman tentang karier</div>
+        </div>
+        <button class="btn" style="background:var(--yellow-dark);" onclick="cekKuis(3, {'q3-1':'a'})">Cek Jawaban</button>
+        <div id="result-quiz-3"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.5rem;">
+        <button class="btn btn-outline" onclick="setTopik(1)">← Kembali</button>
+        <button class="btn" style="background:var(--yellow-dark);" onclick="setTopik(3)">Lanjut ke Topik 4 →</button>
+      </div>
+    </div>
+
+    <!-- TOPIK 4: VALUING -->
+    <div class="topik-content" id="topik-3">
+      <div class="topik-hero" style="background:linear-gradient(135deg, #D35400, #E67E22);">
+        <div class="topik-num">Topik 4 • Valuing</div>
+        <h3>⚖️ Menimbang Pilihan Terbaik</h3>
+        <p>Dari daftar pendek di Topik 3, saatnya mempertimbangkan setiap pilihan berdasarkan nilai-nilai yang penting bagimu, dampaknya pada diri sendiri dan orang lain.</p>
+      </div>
+
+      <div class="card">
+        <h3>Apa itu Tahap Valuing?</h3>
+        <p>Dalam CIP, <em>Valuing</em> adalah proses mengevaluasi setiap pilihan berdasarkan <strong>prioritas nilai diri</strong>, kemampuan realistis, dan konsekuensi yang mungkin terjadi — baik bagi dirimu maupun orang-orang penting di sekitarmu (orang tua, komunitas). Ini bukan soal memilih yang paling "keren", tapi yang paling <em>sesuai dengan dirimu</em>.</p>
+      </div>
+
+      <div class="card card-orange">
+        <h3>❓ Pertanyaan Panduan untuk Menimbang Pilihan</h3>
+        <ul style="padding-left:1.1rem; line-height:2.2; font-size:.9rem; color:#2c3e50;">
+          <li>Apakah pilihan ini selaras dengan minat dan bakatku?</li>
+          <li>Apakah pilihan ini realistis mengingat kemampuan dan kondisi saat ini?</li>
+          <li>Apa dampak positif dan negatif dari masing-masing pilihan?</li>
+          <li>Apakah pilihan ini akan membuatku berkembang dalam jangka panjang?</li>
+          <li>Bagaimana pendapat orang tua atau orang yang kupercaya?</li>
+        </ul>
+      </div>
+
+      <div class="aktivitas-box">
+        <div class="akt-title"><div class="dot" style="background:var(--orange)"></div>Aktivitas: Tabel Pro & Kontra</div>
+        <p style="font-size:.88rem; color:var(--gray-text); margin-bottom:.75rem;">Tuliskan dua pilihan terbaikmu dari Topik 3, lalu isi tabel pro dan kontranya.</p>
+        <div class="form-group">
+          <label>Pilihan 1:</label>
+          <input type="text" id="akt4-pilihan1" placeholder="Contoh: Masuk SMK Multimedia jurusan Desain Grafis">
+        </div>
+        <table class="pro-kontra-table">
+          <thead><tr><th>✅ Pro (Keuntungan)</th><th>❌ Kontra (Kerugian)</th></tr></thead>
+          <tbody>
+            <tr><td><input type="text" id="p1-pro1" placeholder="Pro 1..."></td><td><input type="text" id="p1-kontra1" placeholder="Kontra 1..."></td></tr>
+            <tr><td><input type="text" id="p1-pro2" placeholder="Pro 2..."></td><td><input type="text" id="p1-kontra2" placeholder="Kontra 2..."></td></tr>
+            <tr><td><input type="text" id="p1-pro3" placeholder="Pro 3..."></td><td><input type="text" id="p1-kontra3" placeholder="Kontra 3..."></td></tr>
+          </tbody>
+        </table>
+        <div class="form-group" style="margin-top:1rem;">
+          <label>Pilihan 2:</label>
+          <input type="text" id="akt4-pilihan2" placeholder="Contoh: Masuk SMA Negeri jurusan IPA">
+        </div>
+        <table class="pro-kontra-table">
+          <thead><tr><th>✅ Pro (Keuntungan)</th><th>❌ Kontra (Kerugian)</th></tr></thead>
+          <tbody>
+            <tr><td><input type="text" id="p2-pro1" placeholder="Pro 1..."></td><td><input type="text" id="p2-kontra1" placeholder="Kontra 1..."></td></tr>
+            <tr><td><input type="text" id="p2-pro2" placeholder="Pro 2..."></td><td><input type="text" id="p2-kontra2" placeholder="Kontra 2..."></td></tr>
+            <tr><td><input type="text" id="p2-pro3" placeholder="Pro 3..."></td><td><input type="text" id="p2-kontra3" placeholder="Kontra 3..."></td></tr>
+          </tbody>
+        </table>
+        <div class="form-group" style="margin-top:1rem;">
+          <label>Berdasarkan tabel di atas, pilihan mana yang kamu anggap lebih sesuai dengan dirimu? Jelaskan alasanmu.</label>
+          <textarea id="akt4-kesimpulan" rows="3" placeholder="Saya merasa pilihan ... lebih sesuai karena..."></textarea>
+        </div>
+        <button class="btn" style="background:var(--orange);" onclick="simpanAktivitas(4)">💾 Simpan Tabel Pro & Kontra</button>
+        <div id="saved-4" style="display:none; margin-top:8px; font-size:.83rem; color:var(--green); font-weight:500;">✔ Tabel tersimpan!</div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <h3>🧠 Mini Kuis – Topik 4</h3>
+        <div class="quiz-q">
+          <p>1. Dalam tahap Valuing, apa dasar utama dalam mengevaluasi pilihan karier?</p>
+          <div class="quiz-option" onclick="selectQuiz(this,'c','q4-1')" id="q4-1-a"><div class="opt-circle">A</div>Pilihan yang paling populer di media sosial</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'c','q4-1')" id="q4-1-b"><div class="opt-circle">B</div>Saran dari artis atau influencer favorit</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'c','q4-1')" id="q4-1-c"><div class="opt-circle">C</div>Nilai diri, kemampuan realistis, dan dampak jangka panjang</div>
+        </div>
+        <button class="btn" style="background:var(--orange);" onclick="cekKuis(4, {'q4-1':'c'})">Cek Jawaban</button>
+        <div id="result-quiz-4"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.5rem;">
+        <button class="btn btn-outline" onclick="setTopik(2)">← Kembali</button>
+        <button class="btn" style="background:var(--orange);" onclick="setTopik(4)">Lanjut ke Topik 5 →</button>
+      </div>
+    </div>
+
+    <!-- TOPIK 5: EXECUTION -->
+    <div class="topik-content" id="topik-4">
+      <div class="topik-hero" style="background:linear-gradient(135deg, #CB4335, #E74C3C);">
+        <div class="topik-num">Topik 5 • Execution</div>
+        <h3>🚀 Menyusun Rencana Aksi Karier</h3>
+        <p>Ini dia tahap terakhir dan paling seru! Kini kamu sudah siap mengubah keputusan karier menjadi <em>rencana nyata</em> yang bisa mulai kamu lakukan dari sekarang.</p>
+      </div>
+
+      <div class="card">
+        <h3>Apa itu Tahap Execution?</h3>
+        <p>Dalam CIP, <em>Execution</em> adalah saat kamu mewujudkan pilihan karier ke dalam <strong>rencana aksi konkret</strong>. Bukan hanya bermimpi, tapi <em>merencanakan dan melakukan</em> langkah nyata. Pada tahap ini juga penting untuk kembali ke Communication jika masih ada keraguan (siklus CASVE bersifat berulang).</p>
+      </div>
+
+      <div class="card card-blue" style="margin-bottom:1rem;">
+        <h3>🔄 Siklus CASVE Berulang</h3>
+        <p>Perlu diingat: siklus CASVE bisa berulang. Jika setelah menyusun rencana kamu menemukan masalah baru, tidak apa-apa untuk kembali ke tahap awal dan mengulang prosesnya. Pengambilan keputusan karier adalah proses yang terus berkembang!</p>
+      </div>
+
+      <div class="aktivitas-box">
+        <div class="akt-title"><div class="dot" style="background:#E74C3C"></div>Aktivitas: Rencana Aksi Karierku</div>
+        <div class="form-group">
+          <label>🎯 Keputusan Karierku (tulis keputusan yang sudah kamu buat di Topik 4):</label>
+          <input type="text" id="akt5-keputusan" placeholder="Contoh: Saya memilih masuk SMK Multimedia jurusan Desain Grafis">
+        </div>
+        <div class="form-group">
+          <label>📋 Rencana Aksi – Apa saja yang akan kamu lakukan? (isi minimal 3 langkah)</label>
+        </div>
+        <div class="aksi-header"><span>Langkah Aksi</span><span>Kapan</span><span>Dengan Siapa</span></div>
+        <div class="aksi-row"><input type="text" id="a1" placeholder="Contoh: Mencari info SMK Multimedia terdekat"><input type="text" id="a1t" placeholder="Bulan ini"><input type="text" id="a1s" placeholder="Mandiri"></div>
+        <div class="aksi-row"><input type="text" id="a2" placeholder="Contoh: Berdiskusi dengan orang tua tentang pilihan"><input type="text" id="a2t" placeholder="Minggu ini"><input type="text" id="a2s" placeholder="Orang tua"></div>
+        <div class="aksi-row"><input type="text" id="a3" placeholder="Contoh: Mengunjungi open house SMK pilihan"><input type="text" id="a3t" placeholder="Bulan depan"><input type="text" id="a3s" placeholder="Guru BK, orang tua"></div>
+        <div class="aksi-row"><input type="text" id="a4" placeholder="Langkah 4 (opsional)"><input type="text" id="a4t" placeholder="Kapan?"><input type="text" id="a4s" placeholder="Dengan siapa?"></div>
+
+        <div class="form-group" style="margin-top:1rem;">
+          <label>💌 Surat untuk Diriku di Masa Depan – Tuliskan harapanmu untuk dirimu sendiri 3 tahun dari sekarang:</label>
+          <textarea id="akt5-surat" rows="4" placeholder="Hai diriku di masa depan! Aku berharap kamu sudah..."></textarea>
+        </div>
+        <button class="btn" style="background:#E74C3C;" onclick="simpanAktivitas(5)">💾 Simpan Rencana Aksi</button>
+        <div id="saved-5" style="display:none; margin-top:8px; font-size:.83rem; color:var(--green); font-weight:500;">✔ Rencana Aksi tersimpan! Selamat, kamu telah menyelesaikan 5 topik CASVE! 🎉</div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <h3>🧠 Mini Kuis – Topik 5</h3>
+        <div class="quiz-q">
+          <p>1. Mengapa siklus CASVE bersifat berulang (cyclical)?</p>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q5-1')" id="q5-1-a"><div class="opt-circle">A</div>Karena tidak ada keputusan karier yang bisa dibuat satu kali saja</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q5-1')" id="q5-1-b"><div class="opt-circle">B</div>Karena jika ditemukan masalah baru setelah Execution, kita bisa kembali ke Communication dan mengulang prosesnya</div>
+          <div class="quiz-option" onclick="selectQuiz(this,'b','q5-1')" id="q5-1-c"><div class="opt-circle">C</div>Karena kelima tahap harus dilakukan secara bersamaan</div>
+        </div>
+        <button class="btn" style="background:#E74C3C;" onclick="cekKuis(5, {'q5-1':'b'})">Cek Jawaban</button>
+        <div id="result-quiz-5"></div>
+      </div>
+
+      <div class="btn-row" style="margin-top:1.5rem;">
+        <button class="btn btn-outline" onclick="setTopik(3)">← Kembali</button>
+        <button class="btn btn-green" onclick="showPage('postest')">Lanjut ke Pascates →</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- POST TEST -->
+<div id="page-postest" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#D5F5E3;">✅</div>
+      <div>
+        <h2>Pascates (Post-test)</h2>
+        <p>Ukur perkembangan pemahaman karier kamu setelah menyelesaikan seluruh topik</p>
+      </div>
+    </div>
+    <div class="card card-green">
+      <p>Kamu sudah menyelesaikan 5 topik CASVE. Sekarang jawab pertanyaan berikut untuk melihat seberapa jauh pemahamanmu berkembang! Ini pernyataan yang sama dengan Pra-Tes.</p>
+    </div>
+    <div id="postest-form">
+      <div class="likert-row">
+        <p>1. Saya sudah mengetahui minat dan bakat yang saya miliki dengan jelas.</p>
+        <div class="likert-scale" id="post1">
+          <button class="likert-btn" onclick="selectLikert('post1',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('post1',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('post1',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('post1',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('post1',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>2. Saya sudah memiliki gambaran yang jelas tentang pilihan SMA atau SMK setelah lulus.</p>
+        <div class="likert-scale" id="post2">
+          <button class="likert-btn" onclick="selectLikert('post2',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('post2',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('post2',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('post2',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('post2',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>3. Saya bisa menjelaskan alasan di balik pilihan karier saya kepada orang lain.</p>
+        <div class="likert-scale" id="post3">
+          <button class="likert-btn" onclick="selectLikert('post3',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('post3',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('post3',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('post3',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('post3',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>4. Saya sudah memiliki rencana langkah nyata untuk mengejar karier yang saya inginkan.</p>
+        <div class="likert-scale" id="post4">
+          <button class="likert-btn" onclick="selectLikert('post4',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('post4',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('post4',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('post4',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('post4',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+      <div class="likert-row">
+        <p>5. Saya merasa percaya diri dalam mengambil keputusan karier secara mandiri.</p>
+        <div class="likert-scale" id="post5">
+          <button class="likert-btn" onclick="selectLikert('post5',this,1)">1</button>
+          <button class="likert-btn" onclick="selectLikert('post5',this,2)">2</button>
+          <button class="likert-btn" onclick="selectLikert('post5',this,3)">3</button>
+          <button class="likert-btn" onclick="selectLikert('post5',this,4)">4</button>
+          <button class="likert-btn" onclick="selectLikert('post5',this,5)">5</button>
+        </div>
+        <div class="likert-labels"><span>Sangat tidak setuju</span><span>Sangat setuju</span></div>
+      </div>
+    </div>
+    <div id="postest-result" style="display:none;"></div>
+    <div class="btn-row">
+      <button class="btn btn-green" onclick="hitungPostest()">Lihat Perbandingan Hasil</button>
+    </div>
+    <div class="page-footer">
+      <button class="btn btn-outline" onclick="showPage('inti')">← Kembali ke Materi</button>
+      <button class="btn" onclick="showPage('refleksi')">Lanjut ke Refleksi →</button>
+    </div>
+  </div>
+</div>
+
+<!-- REFLEKSI -->
+<div id="page-refleksi" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#D6EAF8;">💭</div>
+      <div>
+        <h2>Lembar Refleksi Siswa</h2>
+        <p>Renungkan perjalanan belajarmu dan apa yang sudah kamu pelajari</p>
+      </div>
+    </div>
+
+    <div class="card card-blue" style="margin-bottom:1.5rem;">
+      <p>Refleksi bukan soal benar atau salah. Ini adalah kesempatan untuk melihat ke dalam dirimu sendiri dengan jujur. Tuliskan dengan sepenuh hati.</p>
+    </div>
+
+    <div class="refleksi-grid">
+      <div class="card">
+        <h3>💡 Hal Paling Berharga</h3>
+        <p style="margin-bottom:.75rem; font-size:.85rem; color:var(--gray-text);">Apa hal paling berharga yang kamu pelajari dari modul ini?</p>
+        <textarea rows="4" id="ref1" placeholder="Yang paling berharga bagi saya adalah..."></textarea>
+      </div>
+      <div class="card">
+        <h3>🌱 Perubahan yang Kurasa</h3>
+        <p style="margin-bottom:.75rem; font-size:.85rem; color:var(--gray-text);">Bagaimana perasaanmu tentang karier sebelum dan setelah modul ini?</p>
+        <textarea rows="4" id="ref2" placeholder="Sebelumnya saya... Sekarang saya merasa..."></textarea>
+      </div>
+      <div class="card">
+        <h3>🚧 Tantangan yang Kuhadapi</h3>
+        <p style="margin-bottom:.75rem; font-size:.85rem; color:var(--gray-text);">Apa bagian yang terasa sulit atau membingungkan?</p>
+        <textarea rows="4" id="ref3" placeholder="Bagian yang terasa sulit adalah..."></textarea>
+      </div>
+      <div class="card">
+        <h3>🎯 Langkah Selanjutnya</h3>
+        <p style="margin-bottom:.75rem; font-size:.85rem; color:var(--gray-text);">Apa satu langkah konkret yang akan kamu lakukan minggu ini?</p>
+        <textarea rows="4" id="ref4" placeholder="Minggu ini saya akan..."></textarea>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:1rem;">
+      <h3>⭐ Penilaian Keseluruhan E-Modul</h3>
+      <p style="font-size:.9rem; margin-bottom:.75rem; color:var(--gray-text);">Seberapa bermanfaatkah e-modul ini bagimu?</p>
+      <div class="likert-scale" id="rating-modul" style="max-width:300px;">
+        <button class="likert-btn" onclick="selectLikert('rating-modul',this,1)">1<br><span style="font-size:.7rem">Tidak<br>bermanfaat</span></button>
+        <button class="likert-btn" onclick="selectLikert('rating-modul',this,2)">2</button>
+        <button class="likert-btn" onclick="selectLikert('rating-modul',this,3)">3</button>
+        <button class="likert-btn" onclick="selectLikert('rating-modul',this,4)">4</button>
+        <button class="likert-btn" onclick="selectLikert('rating-modul',this,5)">5<br><span style="font-size:.7rem">Sangat<br>bermanfaat</span></button>
+      </div>
+      <div class="form-group" style="margin-top:1rem;">
+        <label>Saran untuk pengembangan e-modul ini:</label>
+        <textarea rows="2" id="ref-saran" placeholder="Saran saya adalah..."></textarea>
+      </div>
+    </div>
+
+    <button class="btn btn-green" onclick="simpanRefleksi()" style="margin-top:1rem;">💾 Simpan Refleksi</button>
+    <div id="refleksi-saved" style="display:none; margin-top:8px; padding:1rem; background:var(--green-light); border-radius:var(--radius-sm); color:var(--green); font-weight:500;">
+      🎉 Selamat! Kamu telah menyelesaikan E-Modul Bimbingan Karier CIP. Refleksimu tersimpan. Teruskan langkah aksi kariermu!
+    </div>
+
+    <div class="page-footer">
+      <button class="btn btn-outline" onclick="showPage('postest')">← Pascates</button>
+      <button class="btn" onclick="showPage('glosarium')">Glosarium →</button>
+    </div>
+  </div>
+</div>
+
+<!-- GLOSARIUM -->
+<div id="page-glosarium" class="page">
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FDEBD0;">📚</div>
+      <div>
+        <h2>Glosarium Istilah</h2>
+        <p>Kamus istilah penting dalam E-Modul Bimbingan Karier CIP</p>
+      </div>
+    </div>
+
+    <div class="glos-item">
+      <div class="term">Analysis (Analisis)</div>
+      <div class="def">Tahap kedua siklus CASVE di mana individu mengumpulkan dan memahami informasi tentang diri sendiri (self-knowledge) dan dunia kerja (occupational knowledge) untuk mendukung pengambilan keputusan karier.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Bimbingan Karier</div>
+      <div class="def">Layanan bimbingan dan konseling yang membantu siswa memahami diri, mengenal dunia kerja, dan menyusun perencanaan masa depan yang selaras dengan tujuan hidupnya.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">CASVE Cycle</div>
+      <div class="def">Siklus pengambilan keputusan karier dalam pendekatan CIP yang terdiri dari Communication, Analysis, Synthesis, Valuing, dan Execution (atau Evaluation). Siklus ini bersifat berulang.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">CIP (Cognitive Information Processing)</div>
+      <div class="def">Pendekatan teoritis dalam bimbingan karier yang dikembangkan oleh Peterson, Sampson, dan Reardon. Pendekatan ini menempatkan proses berpikir (kognitif) sebagai inti dari kemampuan memecahkan masalah dan mengambil keputusan karier.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Communication (Komunikasi)</div>
+      <div class="def">Tahap pertama siklus CASVE di mana individu menyadari adanya gap atau kesenjangan antara kondisi karier saat ini dan kondisi yang diinginkan.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Crystallization</div>
+      <div class="def">Sub-tahap dalam Synthesis di mana individu mempersempit daftar pilihan karier yang panjang menjadi beberapa pilihan yang paling relevan berdasarkan minat, bakat, dan nilai diri.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Elaboration</div>
+      <div class="def">Sub-tahap dalam Synthesis di mana individu membuat daftar panjang semua kemungkinan pilihan karier atau pendidikan tanpa menghakimi atau membatasi.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">E-Modul</div>
+      <div class="def">Modul pembelajaran dalam format digital yang bersifat interaktif, dapat diakses di berbagai perangkat, dan dirancang untuk mendukung pembelajaran mandiri siswa.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Execution (Eksekusi)</div>
+      <div class="def">Tahap kelima dan terakhir siklus CASVE di mana individu mewujudkan keputusan karier ke dalam rencana aksi konkret yang dapat segera dilaksanakan.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Kematangan Karier</div>
+      <div class="def">Kemampuan individu untuk membuat perencanaan karier, mengeksplorasi pilihan, dan mengambil keputusan karier yang sesuai dengan tahap perkembangannya.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Metakognisi</div>
+      <div class="def">Kemampuan untuk berpikir tentang cara berpikir itu sendiri (berpikir tentang berpikir). Dalam CIP, ini merupakan domain tertinggi yang mencakup kesadaran, pemantauan, dan pengendalian proses kognitif.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Occupational Knowledge</div>
+      <div class="def">Pengetahuan tentang dunia kerja, berbagai profesi, program studi, dan keterampilan yang dibutuhkan dalam bidang karier tertentu.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Pengambilan Keputusan Karier</div>
+      <div class="def">Proses kognitif dan afektif yang dilakukan individu dalam memilih arah karier yang sesuai dengan potensi, minat, nilai, dan kondisi dirinya dari berbagai alternatif pilihan yang tersedia.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Piramida CIP</div>
+      <div class="def">Model hierarkis dalam teori CIP yang terdiri dari tiga lapisan: (1) Domain Pengetahuan (self-knowledge + occupational knowledge), (2) Domain Keterampilan Keputusan (siklus CASVE), dan (3) Domain Metakognisi.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Self-Knowledge</div>
+      <div class="def">Pengetahuan tentang diri sendiri yang mencakup pemahaman tentang nilai-nilai, minat, kemampuan, dan karakteristik pribadi yang relevan untuk pengambilan keputusan karier.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Synthesis (Sintesis)</div>
+      <div class="def">Tahap ketiga siklus CASVE di mana individu menggunakan informasi dari Analysis untuk membuat daftar pilihan karier melalui sub-tahap Elaboration dan Crystallization.</div>
+    </div>
+    <div class="glos-item">
+      <div class="term">Valuing (Penilaian)</div>
+      <div class="def">Tahap keempat siklus CASVE di mana individu mengevaluasi setiap pilihan berdasarkan nilai-nilai diri, kemampuan realistis, dan konsekuensi yang mungkin terjadi untuk memilih opsi terbaik.</div>
+    </div>
+
+    <div class="card card-blue" style="margin-top:2rem;">
+      <h3>📖 Tentang E-Modul Ini</h3>
+      <p>E-Modul Bimbingan Karier dengan Pendekatan <em>Cognitive Information Processing</em> (CIP) ini dikembangkan untuk siswa kelas VIII SMP Negeri 33 Makassar sebagai media layanan bimbingan karier yang interaktif dan berbasis teknologi. Teori dasar: Peterson, Sampson &amp; Reardon (CIP Theory). Model pengembangan: ADDIE. Program Studi Bimbingan dan Konseling, Universitas Negeri Makassar, 2026.</p>
+    </div>
+
+    <div class="page-footer">
+      <button class="btn btn-outline" onclick="showPage('refleksi')">← Kembali</button>
+      <button class="btn" onclick="showPage('cover')">🏠 Ke Beranda</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const preScores = {};
+const postScores = {};
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('nav .nav-links button').forEach(b => b.classList.remove('active'));
+  var nb = document.getElementById('nav-' + id);
+  if (nb) nb.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function setTopik(i) {
+  document.querySelectorAll('.topik-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('topik-' + i).classList.add('active');
+  document.querySelectorAll('.topik-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tbtn-' + i).classList.add('active');
+  var pct = ((i + 1) / 5 * 100).toFixed(0) + '%';
+  document.getElementById('main-progress').style.width = pct;
+  window.scrollTo(0, 80);
+}
+
+function goToTopik(i) {
+  showPage('inti');
+  setTimeout(function() { setTopik(i); }, 100);
+}
+
+function selectLikert(groupId, btn, val) {
+  var grp = document.getElementById(groupId);
+  grp.querySelectorAll('.likert-btn').forEach(function(b) { b.classList.remove('selected'); });
+  btn.classList.add('selected');
+  if (groupId.startsWith('pre')) {
+    preScores[groupId] = val;
+  } else if (groupId.startsWith('post')) {
+    postScores[groupId] = val;
+  }
+}
+
+function hitungPretest() {
+  var total = 0; var count = 0;
+  for (var k in preScores) { total += preScores[k]; count++; }
+  if (count < 5) { alert('Mohon isi semua 5 pernyataan terlebih dahulu.'); return; }
+  var pct = Math.round(total / 25 * 100);
+  var cat = pct >= 80 ? '🟢 Tinggi' : pct >= 50 ? '🟡 Sedang' : '🔴 Masih perlu ditingkatkan';
+  var el = document.getElementById('pretest-result');
+  el.style.display = 'block';
+  el.innerHTML = '<h3>Hasil Pra-Tes Kamu</h3><p>Total skor: <strong>' + total + '/25</strong> (' + pct + '%) — Kategori: ' + cat + '</p><p style="margin-top:.5rem; font-size:.88rem;">Tidak perlu khawatir dengan hasilnya. Ini hanya gambaran awal. Setelah menyelesaikan 5 topik CASVE, kamu akan melihat perkembanganmu!</p>';
+}
+
+function hitungPostest() {
+  var total = 0; var count = 0;
+  for (var k in postScores) { total += postScores[k]; count++; }
+  if (count < 5) { alert('Mohon isi semua 5 pernyataan terlebih dahulu.'); return; }
+  var pct = Math.round(total / 25 * 100);
+  var preTotal = 0; var preCount = 0;
+  for (var k in preScores) { preTotal += preScores[k]; preCount++; }
+  var el = document.getElementById('postest-result');
+  el.style.display = 'block';
+  var diff = total - preTotal;
+  var diffTxt = diff > 0 ? '<span style="color:var(--green);">+' + diff + ' poin ⬆</span>' : diff == 0 ? 'sama' : '<span style="color:#E74C3C;">' + diff + ' poin</span>';
+  el.className = 'card card-green';
+  el.innerHTML = '<h3>🎉 Perbandingan Hasil</h3>' +
+    '<p><strong>Pra-Tes:</strong> ' + (preCount > 0 ? preTotal + '/25' : 'belum diisi') + '</p>' +
+    '<p><strong>Pascates:</strong> ' + total + '/25 (' + pct + '%)</p>' +
+    (preCount > 0 ? '<p>Perubahan skor: ' + diffTxt + '</p>' : '') +
+    '<p style="margin-top:.75rem; font-size:.9rem;">' + (pct >= 80 ? 'Luar biasa! Pemahaman kariermu sudah sangat baik. Teruskan langkah aksimu! 🚀' : pct >= 60 ? 'Bagus sekali! Ada peningkatan yang berarti. Terus semangat! 💪' : 'Kamu sudah berusaha. Jangan ragu untuk berdiskusi lebih lanjut dengan Guru BK. 💙') + '</p>';
+}
+
+function simpanAktivitas(n) {
+  var el = document.getElementById('saved-' + n);
+  el.style.display = 'block';
+  setTimeout(function() {}, 100);
+}
+
+function simpanRefleksi() {
+  document.getElementById('refleksi-saved').style.display = 'block';
+}
+
+var quizAnswers = {};
+function selectQuiz(el, correct, qid) {
+  var parent = el.parentElement;
+  parent.querySelectorAll('.quiz-option').forEach(function(o) { o.classList.remove('selected'); });
+  el.classList.add('selected');
+  if (!quizAnswers[qid]) quizAnswers[qid] = {};
+  quizAnswers[qid] = { el: el, correct: correct };
+}
+
+function cekKuis(topikNum, correctMap) {
+  var score = 0; var total = Object.keys(correctMap).length;
+  for (var qid in correctMap) {
+    var correctLetter = correctMap[qid];
+    var selected = document.querySelector('#topik-' + (topikNum-1) + ' #' + qid + '-' + correctLetter);
+    var options = document.querySelectorAll('#topik-' + (topikNum-1) + ' [id^="' + qid + '-"]');
+    options.forEach(function(o) {
+      o.classList.remove('correct','wrong');
+      if (o.classList.contains('selected')) {
+        if (o.id.endsWith('-' + correctLetter)) { o.classList.add('correct'); score++; }
+        else o.classList.add('wrong');
+      }
+    });
+    if (selected) selected.classList.add('correct');
+  }
+  var el = document.getElementById('result-quiz-' + topikNum);
+  el.className = 'quiz-result ' + (score === total ? 'good' : 'ok');
+  el.style.marginTop = '.75rem';
+  el.innerHTML = (score === total ? '🎉 Sempurna! Semua jawaban benar.' : '✅ ' + score + ' dari ' + total + ' benar. Coba baca kembali materinya ya!');
+}
+</script>
+</body>
+</html>
